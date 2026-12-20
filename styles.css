@@ -417,3 +417,6 @@ footer {
   gap: 8px;
   margin-top: 8px;
 }
+
+/* GMC standard logo */
+header .header-left img { height: 28px !important; width: auto !important; border-radius: 0 !important; object-fit: contain !important; }
