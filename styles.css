@@ -477,3 +477,21 @@ header .sub {
   padding: 0 !important;
 }
 
+
+
+/* === UNIFIED LOGIN CARD & MAIN WIDTH (matches Reschio Targhe) === */
+main {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 28px auto !important;
+  padding: 0 18px !important;
+  box-sizing: border-box !important;
+}
+#loginView,
+.login-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
