@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reschio Codici Allarme — GMC Defence</title>
+  <meta name="theme-color" content="#1e1e1e" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <img src="./assets/gmc_crest_light.png" alt="GMC Defence" onerror="this.style.display='none'" />
+      <div class="brand">
+        <h1>RESCHIO ALLARMI</h1>
+        <div class="sub">GMC Defence · Accesso Riservato</div>
+      </div>
+    </div>
+    <div id="headerControls" class="header-right hidden">
+      <span id="roleBadge" class="badge badge-role"></span>
+      <button id="logoutBtn" class="btn btn-sm" type="button">Esci</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="gate1View" class="card card-accent">
+      <h2 style="font-size:1.05rem; margin-bottom:6px;">Accesso Schede Operative</h2>
+      <p class="sub" style="margin-bottom:14px;">1° Cancello · Consultazione posizione tastiera, gestione GH e note.</p>
+      <form id="gate1Form">
+        <label for="gate1User">Nome utente</label>
+        <input id="gate1User" type="text" placeholder="GateHouse" autocomplete="username" required />
+        <label for="gate1Password">Password</label>
+        <input id="gate1Password" type="password" autocomplete="current-password" required />
+        <button id="gate1Btn" class="btn btn-primary" type="submit">ENTRA</button>
+        <div id="gate1Error" class="error-msg"></div>
+      </form>
+      <div class="sub" style="margin-top:10px; text-align:center;">Sessione estesa · I codici restano protetti dal 2° Cancello</div>
+    </section>
+
+    <section id="searchView" class="hidden">
+      <div class="ban-box">
+        <strong class="title">Divieto Operativo Tassativo</strong>
+        <ul>
+          <li><strong>È vietato diffondere</strong> o fotografare i codici di allarme.</li>
+          <li><strong>È vietato inviare</strong> i codici alla pattuglia tramite SMS, chat o WhatsApp.</li>
+          <li><strong>Comunicazione solo a voce</strong> (telefono / radio dedicata / di persona). Ogni consultazione dei codici è registrata con data, ora e cognome.</li>
+        </ul>
+      </div>
+
+      <div class="card card-accent">
+        <label for="searchInput">Cerca struttura / casale</label>
+        <input id="searchInput" type="search" placeholder="Es. Tabaccaia, Arrighi, Bell'Aria..." />
+
+        <div id="filterChips" class="chips">
+          <button type="button" class="chip active" data-cat="TUTTI">TUTTI</button>
+          <button type="button" class="chip" data-cat="RENTAL">RENTAL</button>
+          <button type="button" class="chip" data-cat="PRIVATI">PRIVATI</button>
+          <button type="button" class="chip" data-cat="STRUTTURE">STRUTTURE</button>
+        </div>
+      </div>
+
+      <div id="alarmList" class="list"></div>
+      <div id="listStatus" class="sub" style="margin-top:10px; text-align:center;"></div>
+    </section>
+
+    <section id="detailView" class="hidden">
+      <div class="card card-accent">
+        <div class="detail-header">
+          <div>
+            <div id="detailCat" class="match-cat"></div>
+            <h2 id="detailName" style="font-size:1.15rem; margin-top:2px;"></h2>
+          </div>
+          <button id="backBtn" class="btn btn-sm" type="button">← Indietro</button>
+        </div>
+
+        <div class="secret-box">
+          <div id="watermark" class="watermark hidden"></div>
+          <div class="kv-grid">
+            <div class="kv">
+              <div class="k">Disattivazione</div>
+              <div id="valDisarm" class="v mono">••••••</div>
+            </div>
+            <div class="kv">
+              <div class="k">Attivazione</div>
+              <div id="valArm" class="v mono">••••••</div>
+            </div>
+          </div>
+        </div>
+
+        <button id="revealBtn" class="btn btn-primary" type="button">MOSTRA CODICE (20s)</button>
+        <div id="countdownWrap" class="countdown-wrap hidden">
+          <div id="countdownBar" class="countdown-bar"></div>
+        </div>
+        <div id="revealStatus" class="reminder hidden">Solo comunicazione vocale · Vietato invio scritto/WhatsApp</div>
+        <div id="detailError" class="error-msg"></div>
+
+        <div class="kv-grid" style="margin-top:14px;">
+          <div class="kv">
+            <div class="k">Posizione Tastiera</div>
+            <div id="valKeypad" class="v">—</div>
+          </div>
+          <div class="kv">
+            <div class="k">Gestione Allarme GH</div>
+            <div id="valGH" class="v">—</div>
+          </div>
+          <div class="kv">
+            <div class="k">Note Operative</div>
+            <div id="valNotes" class="v">—</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="gate2Modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gate2Title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="gate2Title" style="font-size:1rem;">2° Cancello — Accesso Codici</h3>
+          <div class="sub">Autenticazione richiesta per visualizzare i codici.</div>
+        </div>
+        <button id="gate2Close" class="btn btn-sm" type="button">Chiudi</button>
+      </div>
+      <form id="gate2Form">
+        <label for="gate2Email">Email</label>
+        <input id="gate2Email" type="email" autocomplete="username" required />
+        <label for="gate2Password">Password</label>
+        <input id="gate2Password" type="password" autocomplete="current-password" required />
+        <label for="gate2Surname">Cognome operatore di turno (obbligatorio per Gate House)</label>
+        <input id="gate2Surname" type="text" placeholder="Es. ROSSI" autocomplete="off" />
+        <div class="hint">Per il ruolo Supervisor il cognome non è obbligatorio.</div>
+        <button id="gate2Submit" class="btn btn-primary" type="submit">SBLOCCA CODICE</button>
+        <div id="gate2Error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    GMC Defence Services S.r.l. · Reschio Allarmi · Doppio Cancello Attivo
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
