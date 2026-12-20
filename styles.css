@@ -495,3 +495,20 @@ main {
   margin: 0 !important;
 }
 
+
+
+/* === DESKTOP RESPONSIVE & TYPOGRAPHY (+1-2px) === */
+@media (min-width: 768px) {
+  main {
+    max-width: 1060px !important;
+    margin: 36px auto !important;
+    padding: 0 24px !important;
+  }
+  #loginView,
+  .login-card {
+    max-width: 560px !important;
+    margin: 0 auto !important;
+  }
+  body, input, button, select { font-size: 15.5px !important; }
+}
+
