@@ -420,3 +420,60 @@ footer {
 
 /* GMC standard logo */
 header .header-left img { height: 28px !important; width: auto !important; border-radius: 0 !important; object-fit: contain !important; }
+
+
+/* === UNIFIED RESCHIO HEADER (pixel-locked across Hub, Targhe, Allarmi) === */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+header {
+  background: #262626 !important;
+  border-bottom: 1px solid #383838 !important;
+  height: 64px !important;
+  min-height: 64px !important;
+  padding: 0 18px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+header .header-left,
+header .brand-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+header img {
+  height: 28px !important;
+  width: auto !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+header h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.4px !important;
+  color: #f9f9f9 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+header .sub {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  font-weight: 400 !important;
+  color: #b3b3b3 !important;
+  margin: 2px 0 0 0 !important;
+  padding: 0 !important;
+}
+
