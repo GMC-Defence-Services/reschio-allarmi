@@ -512,3 +512,48 @@ main {
   body, input, button, select { font-size: 15.5px !important; }
 }
 
+
+
+/* === MOBILE HEADER FIX (≤ 640px: 2 clean rows, no overflow/cramping) === */
+@media (max-width: 640px) {
+  header {
+    height: auto !important;
+    min-height: 64px !important;
+    padding: 12px 14px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  header .header-left,
+  header .brand-row {
+    width: 100% !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  header h1 {
+    font-size: 15px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  header .sub {
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  header .header-right,
+  header .actions {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  header #headerControls {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+  }
+}
+
