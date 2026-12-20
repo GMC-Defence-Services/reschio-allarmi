@@ -237,7 +237,7 @@ $("gate2Form").addEventListener("submit", async (e) => {
       throw new Error("Inserisci almeno 2 caratteri nel cognome operatore.");
     }
 
-    const cognome = role === "supervisor" ? (rawSurname || "SUPERVISOR") : rawSurname;
+    const cognome = role === "supervisor" ? (rawSurname || "SUPERVISORE") : rawSurname;
     closeGate2Modal();
     await fetchAndRevealCode(user, role, cognome);
   } catch (err) {
